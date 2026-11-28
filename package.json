@@ -1,8 +1,7 @@
 {
-  "name": "@local/dsh-notes",
-  "version": "1.0.0",
-  "private": true,
-  "description": "A DSH-native notes panel for DeepSeek Harness",
+  "name": "@thinking-pub/dsh-notes",
+  "version": "1.0.1",
+  "description": "A DSH-native notes panel for DeepSeek Harness: three-pane workspace, folders, search, markdown preview and a recycle bin.",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -16,6 +15,7 @@
     "cordis.patch.yml",
     "locale/*.json",
     "README.md",
+    "LICENSE",
     "icon.svg"
   ],
   "dsh": {
@@ -31,5 +31,26 @@
         "@deepseek-ai/dsh-client-ui-sidebar"
       ]
     }
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "notes",
+    "markdown",
+    "plugin",
+    "bundle"
+  ],
+  "license": "MIT",
+  "author": "caiyuan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caiyuan/dsh-notes.git"
+  },
+  "homepage": "https://github.com/caiyuan/dsh-notes#readme",
+  "bugs": {
+    "url": "https://github.com/caiyuan/dsh-notes/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

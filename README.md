@@ -2,9 +2,17 @@
 
 A DSH-native notes workspace available from the sidebar, using the host's type scale, tokens, controls, and interaction states.
 
-![Notes panel with the folder list, pinned and recent notes, and the Markdown preview](screenshots/notes-dark-hover.png)
+![Notes panel with the folder list, pinned and recent notes, and the Markdown preview](https://raw.githubusercontent.com/caiyuan/dsh-notes/main/screenshots/notes-dark-hover.png)
 
 Three panes as they appear inside DSH: folders on the left, the note list with pinned and recent notes, and the Markdown preview. Hovering a folder row reveals rename and delete; hovering a note row reveals its pin action.
+
+## Install
+
+```bash
+npm install @thinking-pub/dsh-notes
+```
+
+Add the package to a DSH profile as a dependency and list it in `dsh.profile.bundles`; the bundle then appears as **Notes** in the sidebar.
 
 ## Features
 
