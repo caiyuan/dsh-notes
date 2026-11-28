@@ -8,11 +8,21 @@ Three panes as they appear inside DSH: folders on the left, the note list with p
 
 ## Install
 
+Install it into a DSH profile — the CLI adds the package and activates its bundle layer in one step:
+
 ```bash
-npm install @thinking-pub/dsh-notes
+dsh plugin --profile web add @thinking-pub/dsh-notes
 ```
 
-Add the package to a DSH profile as a dependency and list it in `dsh.profile.bundles`; the bundle then appears as **Notes** in the sidebar.
+Use your own profile name instead of `web` when you run a different one (`dsh tui`, `dsh headless`, …). Restart DSH if it is already running; **Notes** then appears in the sidebar.
+
+To work from a local checkout instead of the registry, point the profile at the directory:
+
+```bash
+dsh plugin --profile web add link:/absolute/path/to/dsh-notes
+```
+
+Remove it again with `dsh plugin --profile web remove @thinking-pub/dsh-notes`.
 
 ## Features
 
