@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="dsh-notes-paper" x1="18" y1="6" x2="18" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD968"/>
+      <stop offset="1" stop-color="#E9A92F"/>
+    </linearGradient>
+  </defs>
+  <path d="M10 6.5H25.5C27.9853 6.5 30 8.51472 30 11V25C30 27.4853 27.9853 29.5 25.5 29.5H10C7.51472 29.5 5.5 27.4853 5.5 25V11C5.5 8.51472 7.51472 6.5 10 6.5Z" fill="url(#dsh-notes-paper)"/>
+  <path d="M6 12H30" stroke="#C68A22" stroke-width="1.4"/>
+  <path d="M11 17H25M11 21.5H22" stroke="#8C641F" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Notes",
+    "description": "A DSH-native three-pane notes workspace in the sidebar. Resize panes, create, rename, reorder and delete folders, search and sort, move notes by dragging, format, preview, find in a note, undo edits, and focus on writing. Deleted notes and folders stay in Recently deleted for restore or permanent removal. Notes are stored only in this browser's local storage and do not sync across browsers or devices."
+  }
+}
