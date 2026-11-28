@@ -2,6 +2,10 @@
 
 A DSH-native notes workspace available from the sidebar, using the host's type scale, tokens, controls, and interaction states.
 
+![Notes panel with the folder list, pinned and recent notes, and the Markdown preview](screenshots/notes-dark-hover.png)
+
+Three panes as they appear inside DSH: folders on the left, the note list with pinned and recent notes, and the Markdown preview. Hovering a folder row reveals rename and delete; hovering a note row reveals its pin action.
+
 ## Features
 
 - Three-pane layout with draggable, persisted folder and list widths
