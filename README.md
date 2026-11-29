@@ -1,66 +1,68 @@
-# Notes for DeepSeek Harness
+# 备忘录（DeepSeek Harness 插件）
 
-A DSH-native notes workspace available from the sidebar, using the host's type scale, tokens, controls, and interaction states.
+基于 DSH 宿主实现的备忘录工作区，从侧栏进入；沿用宿主的字号层级、设计令牌、控件与交互状态。
 
-![Notes panel with the folder list, pinned and recent notes, and the Markdown preview](https://raw.githubusercontent.com/caiyuan/dsh-notes/main/screenshots/notes-dark-hover.png)
+**简体中文** ｜ [English](https://github.com/caiyuan/dsh-notes/blob/main/README.en.md)
 
-Three panes as they appear inside DSH: folders on the left, the note list with pinned and recent notes, and the Markdown preview. Hovering a folder row reveals rename and delete; hovering a note row reveals its pin action.
+![备忘录面板：文件夹列表、置顶与近期备忘录、Markdown 预览](https://raw.githubusercontent.com/caiyuan/dsh-notes/main/screenshots/notes-dark-hover.png)
 
-## Install
+DSH 中的三栏布局：左侧是文件夹，中间是置顶与近期备忘录列表，右侧是 Markdown 预览。鼠标悬停在文件夹行上会显示重命名与删除按钮；悬停在备忘录行上会显示置顶按钮。
 
-Install it into a DSH profile — the CLI adds the package and activates its bundle layer in one step:
+## 安装
+
+把这个包装进 DSH profile —— CLI 会一步完成「安装依赖 + 激活 bundle 层」：
 
 ```bash
 dsh plugin --profile web add @thinking-pub/dsh-notes
 ```
 
-Use your own profile name instead of `web` when you run a different one (`dsh tui`, `dsh headless`, …). Restart DSH if it is already running; **Notes** then appears in the sidebar.
+如果你的 profile 不是 `web`（例如 `dsh tui`、`dsh headless`），请换成对应的名字。DSH 若已在运行，重启后侧栏会出现 **备忘录**。
 
-To work from a local checkout instead of the registry, point the profile at the directory:
+想在本地源码目录上开发，可以让 profile 直接指向该目录：
 
 ```bash
 dsh plugin --profile web add link:/absolute/path/to/dsh-notes
 ```
 
-Remove it again with `dsh plugin --profile web remove @thinking-pub/dsh-notes`.
+卸载：`dsh plugin --profile web remove @thinking-pub/dsh-notes`。
 
-## Features
+## 功能
 
-- Three-pane layout with draggable, persisted folder and list widths
-- Folder creation, inline rename, drag-to-reorder, deletion with undo, and an aggregate All notes view
-- Note creation, editing, pinning, moving, deletion, and undo
-- Recently deleted: restore deleted notes or folders, or permanently remove them; it keeps the 50 most recent entries (or about 500k characters) so it cannot fill local storage
-- Move a note by dragging it onto a folder
-- Full-text search with match highlighting, quick creation from a search, and selection restoration
-- Sort notes by modified date, created date, or title; pinned notes always stay on top
-- Formatting toolbar with active format state for bold, italic, strikethrough, headings, lists, checklists, and quotes
-- Markdown preview with clickable checklist items
-- Find and jump between matches inside the current note
-- Undo and redo for body edits and formatting actions
-- Automatic list continuation, list-item indentation, and a focus mode that hides both side columns
-- Responsive compact layout with a folder drawer and list/editor navigation
-- Unified save status and action notices, with light and dark DSH theme support
-- Automatic saving, including the final edit on panel close or page hide, and Chinese / English labels
+- 三栏布局，文件夹栏与列表栏的宽度可拖拽调整并持久化
+- 文件夹的新建、就地重命名、拖拽排序、删除与撤销，以及聚合的「所有备忘录」视图
+- 备忘录的新建、编辑、置顶、移动、删除与撤销
+- 「最近删除」：可还原已删除的备忘录或文件夹，也可彻底删除；最多保留最近 50 条（或约 50 万字符），不会写满浏览器存储
+- 把备忘录拖到文件夹上即可移动
+- 全文搜索并高亮命中，支持从搜索直接新建，并在删除后恢复选中项
+- 按修改时间、创建时间或标题排序；置顶的备忘录始终排在最前
+- 格式工具栏，粗体、斜体、删除线、标题、列表、待办与引用均有激活态提示
+- Markdown 预览，待办项可直接点击勾选
+- 在当前备忘录内查找并逐个跳转匹配项
+- 正文编辑与格式操作均可撤销、重做
+- 列表自动续行、列表项缩进，以及隐藏左右两栏的专注模式
+- 紧凑响应式布局：文件夹抽屉与列表/编辑区切换
+- 统一的保存状态与操作提示，适配 DSH 的浅色与深色主题
+- 自动保存（关闭面板或页面隐藏时也会保存最后一次编辑），界面文案支持中英文
 
-## Use
+## 使用
 
-Select **Notes** in the left sidebar. Use the compose button to create a note, or the folder-plus button to create a folder. Drag the narrow divider between columns to resize them; double-click it to reset. Drag a custom folder up or down to reorder the folder list; **All notes** stays first and **Recently deleted** stays last. Hover a custom folder to reveal rename and delete buttons (keyboard focus also reveals them; on touch devices they stay visible). Deleting a non-empty note or folder turns the delete button into a confirmation button; click it again to delete. **Undo** restores deleted notes or folders, and **Recently deleted** keeps deleted notes and folders for later restore or permanent removal.
+在左侧侧栏选择 **备忘录**。用撰写按钮新建备忘录，用新建文件夹按钮创建文件夹。拖动栏间的细分隔线可调整宽度，双击可恢复默认。拖动自定义文件夹上下移动可调整顺序；**所有备忘录** 固定在首位，**最近删除** 固定在末位。鼠标悬停在自定义文件夹上会显示重命名与删除按钮（键盘聚焦时同样显示；触摸设备上始终可见）。删除非空的备忘录或文件夹时，删除按钮会变成确认按钮，再点一次才会真正删除。**撤销** 可还原被删除的备忘录或文件夹，**最近删除** 会保留它们以便日后还原或彻底删除。
 
-The editor toolbar inserts common Markdown formatting without leaving the keyboard. **Preview** renders headings, lists, quotes, code, links, and clickable checklists. Press Enter in the title to jump into the body. Deleted notes or folders can be restored immediately with **Undo** while the notice is visible; its timer pauses during hover or keyboard focus. They also remain in **Recently deleted** until restored or permanently removed.
+编辑区工具栏可以在不离开键盘的情况下插入常用 Markdown 格式。**预览** 会渲染标题、列表、引用、代码、链接与可点击的待办项。在标题中按回车会跳到正文。提示条显示期间，可用 **撤销** 立即还原被删除的内容；鼠标悬停或键盘聚焦时，提示的倒计时会暂停。这些内容也会一直保留在 **最近删除** 中，直到还原或彻底删除。
 
-## Keyboard
+## 快捷键
 
-- **Cmd/Ctrl + F**: find inside the current note when the editor is focused; otherwise focus note search.
-- **Cmd/Ctrl + Alt + N**: create a note.
-- **Cmd/Ctrl + Shift + F**: toggle focus mode; **Esc** exits it.
-- **Cmd/Ctrl + Shift + P**: toggle editor preview.
-- **Cmd/Ctrl + B / I / Shift + X**: bold, italic, or strikethrough.
-- **Cmd/Ctrl + Z / Shift + Z**: undo or redo a body edit.
-- **Enter / Shift+Enter** in the note find bar: next or previous match.
-- **Up / Down / Home / End**: navigate note rows.
-- **Tab / Shift + Tab**: indent or outdent a list item. On non-list lines, Tab keeps normal keyboard navigation.
-- **Enter**: continue a list or checklist; press it on an empty item to end the list.
+- **Cmd/Ctrl + F**：编辑区聚焦时，在当前备忘录内查找；否则聚焦备忘录搜索框
+- **Cmd/Ctrl + Alt + N**：新建备忘录
+- **Cmd/Ctrl + Shift + F**：切换专注模式；**Esc** 退出
+- **Cmd/Ctrl + Shift + P**：切换编辑 / 预览
+- **Cmd/Ctrl + B / I / Shift + X**：粗体 / 斜体 / 删除线
+- **Cmd/Ctrl + Z / Shift + Z**：撤销 / 重做正文编辑
+- 查找栏中 **Enter / Shift+Enter**：下一个 / 上一个匹配项
+- **↑ / ↓ / Home / End**：在备忘录列表中移动
+- **Tab / Shift + Tab**：列表项缩进 / 减少缩进；非列表行仍保持普通键盘导航
+- **Enter**：续写列表或待办；在空列表项上按回车结束列表
 
-## Storage limitation
+## 存储限制
 
-Notes and recently deleted items are stored only in the current browser's `localStorage`. They do not sync across browsers or devices. Clearing this site's browser data removes the notes, so this version is not a substitute for an external backup. Permanently deleting recently deleted items is the only way the plugin frees their storage.
+备忘录与「最近删除」中的内容只保存在当前浏览器的 `localStorage`，不会跨浏览器或设备同步。清除本站浏览器数据会删除这些内容，因此当前版本不能替代外部备份。彻底删除「最近删除」中的条目，是插件释放存储空间的唯一方式。

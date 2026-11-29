@@ -1,6 +1,6 @@
 {
   "name": "@thinking-pub/dsh-notes",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A DSH-native notes panel for DeepSeek Harness: three-pane workspace, folders, search, markdown preview and a recycle bin.",
   "type": "module",
   "exports": {
@@ -15,6 +15,7 @@
     "cordis.patch.yml",
     "locale/*.json",
     "README.md",
+    "README.en.md",
     "LICENSE",
     "icon.svg"
   ],
